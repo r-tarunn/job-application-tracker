@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Application</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Edit Application</h1>
+
+      <a href="{{ url_for('application') }}" class="back-link">
+        ← Back to Applications
+      </a>
+
+      <form
+        action="{{ url_for('update_application', application_id=application['id']) }}"
+        method="POST"
+        class="application-form"
+      >
+        <label for="company"> Company Name: </label>
+        <input
+          type="text"
+          id="company"
+          name="company"
+          value="{{ application['company'] }}"
+          maxlength="100"
+          required
+        />
+
+        <label for="job_title">Job Title:</label>
+        <input
+          type="text"
+          id="job_title"
+          name="job_title"
+          value="{{ application['job_title'] }}"
+          maxlength="100"
+          required
+        />
+
+        <label for="location">Location:</label>
+        <input
+          type="text"
+          id="location"
+          name="location"
+          value="{{ application['location'] }}"
+          maxlength="100"
+          required
+        />
+
+        <label for="applied_date">Applied Date:</label>
+        <input
+          type="date"
+          id="applied_date"
+          name="applied_date"
+          value="{{ application['applied_date'] }}"
+          max="{{ today }}"
+          required
+        />
+
+        <label for="status">Status:</label>
+        <select name="status" id="status" required>
+          <option
+            value="Applied"
+            {%
+            if
+            application['status']=="Applied"
+            %}selected{%
+            endif
+            %}
+          >
+            Applied
+          </option>
+          <option
+            value="Shortlisted"
+            {%
+            if
+            application['status']=="Shortlisted"
+            %}selected{%
+            endif
+            %}
+          >
+            Shortlisted
+          </option>
+          <option
+            value="Assessment"
+            {%
+            if
+            application['status']=="Assessment"
+            %}selected{%
+            endif
+            %}
+          >
+            Assessment
+          </option>
+          <option
+            value="Interview"
+            {%
+            if
+            application['status']=="Interview"
+            %}selected{%
+            endif
+            %}
+          >
+            Interview
+          </option>
+          <option
+            value="Offer"
+            {%
+            if
+            application['status']=="Offer"
+            %}selected{%
+            endif
+            %}
+          >
+            Offer
+          </option>
+          <option
+            value="Rejected"
+            {%
+            if
+            application['status']=="Rejected"
+            %}selected{%
+            endif
+            %}
+          >
+            Rejected
+          </option>
+          <option
+            value="Withdrawn"
+            {%
+            if
+            application['status']=="Withdrawn"
+            %}selected{%
+            endif
+            %}
+          >
+            Withdrawn
+          </option>
+        </select>
+
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+  </body>
+</html>

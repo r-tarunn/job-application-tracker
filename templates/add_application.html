@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Add Application</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>ADD NEW APPLICATION</h1>
+      <a href="{{ url_for('application') }}" class="back-link">
+        ← Back to Application
+      </a>
+
+      <form action="{{ url_for('add_application') }}" method="post" class="application-form">
+        <label for="company">Company Name:</label>
+        <input type="text" id="company" name="company" maxlength="100" required autofocus />
+
+        <label for="job-title">Job Title:</label>
+        <input type="text" id="job-title" name="job_title" maxlength="100" required autofocus/>
+
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location" maxlength="100" required autofocus/>
+
+        <label for="applied-date">Applied Date:</label>
+        <input type="date" id="applied-date" name="applied_date" max="{{ today }}" required autofocus/>
+
+        <label for="status">Status:</label>
+
+        <select name="status" id="status" required>
+          <option value="Applied">Applied</option>
+          <option value="Shortlisted">Shortlisted</option>
+          <option value="Assessment">Assessment</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Withdrawn">Withdrawn</option>
+        </select>
+
+        <button type="submit">Save Application</button>
+      </form>
+    </div>
+  </body>
+</html>

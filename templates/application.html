@@ -1,0 +1,303 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Applications</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="page-header">
+        
+        <a href="{{ url_for('index') }}" class="home-link">
+          Home
+        </a>
+        
+        <h1>My Job Applications</h1>
+
+        
+
+        <a href="{{ url_for('show_add_application') }}" class="add-button">
+          + Add New Application
+        </a>
+      </div>
+
+      <div class="dashboard-cards">
+        <div class="dashboard-card">
+          <h3>Total Applications</h3>
+          <p>{{ total_applications }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Interviews</h3>
+          <p>{{ total_interviews }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Offers</h3>
+          <p>{{ total_offers }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Rejections</h3>
+          <p>{{ total_rejections }}</p>
+        </div>
+
+      </div>
+
+      <form action="{{ url_for('application') }}" class="search-form">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search company or job title..."
+          value="{{ search }}"
+        />
+
+        <select name="status">
+          <option value="" {% if status=="" %}selected{% endif %}>
+            All Statuses
+          </option>
+          <option
+            value="Applied"
+            {%
+            if
+            status=="Applied"
+            %}selected{%
+            endif
+            %}
+          >
+            Applied
+          </option>
+          <option
+            value="Shortlisted"
+            {%
+            if
+            status=="Shortlisted"
+            %}selected{%
+            endif
+            %}
+          >
+            Shortlisted
+          </option>
+          <option
+            value="Assessment"
+            {%
+            if
+            status=="Assessment"
+            %}selected{%
+            endif
+            %}
+          >
+            Assessment
+          </option>
+          <option
+            value="Interview"
+            {%
+            if
+            status=="Interview"
+            %}selected{%
+            endif
+            %}
+          >
+            Interview
+          </option>
+          <option value="Offer" {% if status=="Offer" %}selected{% endif %}>
+            Offer
+          </option>
+          <option
+            value="Rejected"
+            {%
+            if
+            status=="Rejected"
+            %}selected{%
+            endif
+            %}
+          >
+            Rejected
+          </option>
+          <option
+            value="Withdrawn"
+            {%
+            if
+            status=="Withdrawn"
+            %}selected{%
+            endif
+            %}
+          >
+            Withdrawn
+          </option>
+        </select>
+
+        <button type="submit">Search</button>
+        <a href="{{ url_for('application') }}">Clear Search</a>
+      </form>
+
+      <div class="table-container">
+        <table class="applications-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Company</th>
+              <th>Job Title</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Applied Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for application in application %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ application["company"] }}</td>
+              <td>{{ application["job_title"] }}</td>
+              <td>{{ application["location"] }}</td>
+
+              <td>
+                <form
+                  method="POST"
+                  action="{{ url_for('update_status', application_id=application['id']) }}"
+                >
+                  <select
+                    name="status"
+                    class="status-{{ application['status']|lower }}"
+                    data-previous="{{ application['status'] }}"
+                    onchange="confirmStatusChange(this)"
+                  >
+                    <option
+                      value="Applied"
+                      {%
+                      if
+                      application['status']=="Applied"
+                      %}selected{%
+                      endif
+                      %}
+                    >
+                      Applied
+                    </option>
+                    <option
+                      value="Shortlisted"
+                      {%
+                      if
+                      application['status']=="Shortlisted"
+                      %}selected{%
+                      endif
+                      %}
+                    >
+                      Shortlisted
+                    </option>
+                    <option
+                      value="Assessment"
+                      {%
+                      if
+                      application['status']=="Assessment"
+                      %}selected{%
+                      endif
+                      %}
+                    >
+                      Assessment
+                    </option>
+                    <option
+                      value="Interview"
+                      {%
+                      if
+                      application['status']=="Interview"
+                      %}selected{%
+                      endif
+                      %}
+                    >
+                      Interview
+                    </option>
+                    <option
+                      value="Offer"
+                      {%
+                      if
+                      application['status']=="Offer"
+                      %}selected{%
+                      endif
+                      %}
+                    >
+                      Offer
+                    </option>
+                    <option
+                      value="Rejected"
+                      {%
+                      if
+                      application['status']=="Rejected"
+                      %}selected{%
+                      endif
+                      %}
+                    >
+                      Rejected
+                    </option>
+                    <option
+                      value="Withdrawn"
+                      {%
+                      if
+                      application['status']=="Withdrawn"
+                      %}selected{%
+                      endif
+                      %}
+                    >
+                      Withdrawn
+                    </option>
+                  </select>
+                </form>
+              </td>
+
+              <td>{{ application["applied_date"] }}</td>
+
+              <td>
+                <form
+                  method="POST"
+                  action="{{ url_for('delete_application', application_id=application['id']) }}"
+                  onsubmit="return confirm('Delete this application?');"
+                >
+                  <button type="submit" class="delete-button">Delete</button>
+                </form>
+
+                <a
+                  href="{{ url_for('edit_application', application_id=application['id']) }}"
+                  class="edit-button"
+                >
+                  Edit
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="7" class="empty-state">
+                No applications found. Add your first job application!
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      function confirmStatusChange(select) {
+        const previousStatus = select.dataset.previous;
+        const selectedStatus = select.value;
+
+        if (selectedStatus === "Rejected") {
+          const confirmed = confirm(
+            "Are you sure this application has been rejected?",
+          );
+
+          if (!confirmed) {
+            select.value = previousStatus;
+            return;
+          }
+        }
+
+        select.form.submit();
+      }
+    </script>
+  </body>
+</html>
