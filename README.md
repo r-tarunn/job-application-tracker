@@ -90,3 +90,17 @@ The application uses SQLite to store job application details. The database is in
 ## Purpose
 
 This project was developed to practise Python programming, Flask web development, database operations, and building a practical web application.
+
+## Screenshots
+
+### Home Page
+![Home Page](static/images/home.png)
+
+### Job Applications Dashboard
+![Dashboard](static/images/dashboard.png)
+
+### Add Application
+![Add Application](static/images/add-application.png)
+
+### Edit Application
+![Edit Application](static/images/edit-application.png)
