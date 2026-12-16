@@ -13,6 +13,7 @@ A web-based application built with Python and Flask to help users manage and tra
 - Filter applications by status
 - View dashboard counts for total applications, interviews, offers, and rejections
 - Store application data using SQLite
+- Record the application source (e.g., Internshala, Shine, LinkedIn, or referrals)
 
 ## Technologies Used
 
@@ -85,7 +86,7 @@ job_application_tracker/
 
 ## Database
 
-The application uses SQLite to store job application details. The database is initialized automatically when the application starts.
+The application uses SQLite to store job application details, including company name, job title, location, application status, applied date, and application source. The database is initialized automatically when the application starts.
 
 ## Purpose
 
