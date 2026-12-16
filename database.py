@@ -25,6 +25,18 @@ def init_db():
                 applied_date TEXT
             )
         """)
+        
+        columns = [
+            column[1]
+            for column in cursor.execute(
+                "PRAGMA table_info(application)"
+            ).fetchall()
+        ]
+        
+        if "application_source" not in columns:
+            cursor.execute(
+                "ALTER TABLE application ADD COLUMN application_source TEXT"
+            )
 
         conn.commit()
         

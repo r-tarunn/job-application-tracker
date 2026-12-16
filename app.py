@@ -115,6 +115,7 @@ def add_application():
     location =  request.form.get("location", "").strip()
     applied_date =  request.form.get("applied_date", "").strip()
     status =  request.form.get("status", "").strip()
+    application_source = request.form.get("application_source", "").strip()
     
     allowed_statuses = [
         "Applied",
@@ -132,7 +133,7 @@ def add_application():
     if applied_date > date.today().isoformat():
         return "Application date cannot be in the future.", 400
     
-    if len(company) >100 or len(job_title) > 100 or len(location) > 100:
+    if (len(company) >100 or len(job_title) > 100 or len(location) > 100 or len(application_source) > 100):
         return "Company, Job Title, and Location must not exceed 100 characters.", 400
     
     if status not in allowed_statuses:
@@ -144,10 +145,10 @@ def add_application():
     
         cursor.execute("""
                        INSERT INTO application
-                       (company, job_title, location, status, applied_date)
-                       VALUES(?, ?, ?, ?, ?)
+                       (company, job_title, location, status, applied_date, application_source)
+                       VALUES(?, ?, ?, ?, ?, ?)
                        """, 
-                      (company, job_title, location, status, applied_date)
+                      (company, job_title, location, status, applied_date, application_source)
                        )
         conn.commit()
     finally:
@@ -203,6 +204,7 @@ def update_application(application_id):
     location = request.form.get("location", "").strip()
     applied_date = request.form.get("applied_date", "").strip()
     status = request.form.get("status", "").strip()
+    application_source = request.form.get("application_source", "").strip()
     
     allowed_statuses = [
         "Applied",
@@ -220,7 +222,7 @@ def update_application(application_id):
     if applied_date > date.today().isoformat():
         return "Application date cannot be in the future.", 400
     
-    if len(company) > 100 or len(job_title) > 100 or len(location) > 100:
+    if (len(company) > 100 or len(job_title) > 100 or len(location) > 100 or len(application_source) > 100):
         return "Company, Job Title, and Location must not exceed 100 characters.", 400
     
     if status not in allowed_statuses:
@@ -232,9 +234,9 @@ def update_application(application_id):
     
         cursor.execute("""
                 UPDATE application
-                SET company = ?, job_title = ?, location = ?, applied_date = ?, status = ?
+                SET company = ?, job_title = ?, location = ?, applied_date = ?, status = ?, application_source = ?
                 WHERE id = ?
-                """, (company, job_title, location, applied_date, status, application_id))
+                """, (company, job_title, location, applied_date, status, application_source, application_id))
         
         if cursor.rowcount == 0:
             return "Application not found.", 404

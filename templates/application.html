@@ -145,6 +145,7 @@
               <th>Location</th>
               <th>Status</th>
               <th>Applied Date</th>
+              <th>Application Source</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -251,6 +252,8 @@
 
               <td>{{ application["applied_date"] }}</td>
 
+              <td>{{ application['application_source'] or '_' }}</td>
+
               <td>
                 <form
                   method="POST"
@@ -270,7 +273,7 @@
             </tr>
             {% else %}
             <tr>
-              <td colspan="7" class="empty-state">
+              <td colspan="8" class="empty-state">
                 No applications found. Add your first job application!
               </td>
             </tr>
